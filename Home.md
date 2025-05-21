@@ -67,3 +67,28 @@ int obtener_numero() {
 ## 2. Función map
 En C estándar y en compiladores para microcontroladores PIC (como MPLAB XC8), no existe una función map() incorporada como en Arduino. Sin embargo se puede implementar fácilmente.
 
+La función map() en programación está directamente inspirada en la ecuación de la recta en matemáticas, específicamente en la forma punto-pendiente. Ambas permiten escalar un valor de un rango a otro de manera lineal.
+Se tiene la siguiente ecuación:
+
+![Ecuación de la recta](https://latex.codecogs.com/svg.image?\frac{y-y_{1}}{x-x_{1}}=\frac{y_{2}-y_{1}}{x_{2}-x_{1}})
+
+Despejando y:
+
+![Ecuación de la recta](https://latex.codecogs.com/svg.image?\bg{white}y=\frac{\left(y_{2}-y_{1}\right)\left(x-x_{1}\right)}{x_{2}-x_{1}}&plus;y_{1})
+
+## 2.1 Implementación función map
+```c
+uint16_t map(uint16_t x, uint16_t in_min, uint16_t in_max, uint16_t out_min, uint16_t out_max) {
+    return (((out_max - out_min) * (uint32_t)(x - in_min)) / (in_max - in_min)) + out_min;
+}
+```
+## 2.2 Limitaciones
+Solo funciona para mapeo lineal. No sirve para relaciones no lineales (logarítmicas, exponenciales, etc.).
+
+Pérdida de precisión en divisiones enteras (en microcontroladores sin FPU).
+## 2.3 Alternativa para mejor precisión (evitando división entera):
+```c
+float map_float(float x, float in_min, float in_max, float out_min, float out_max) {
+    return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+```
