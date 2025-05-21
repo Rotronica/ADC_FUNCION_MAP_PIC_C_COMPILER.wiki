@@ -1,0 +1,3 @@
+El escalamiento de señales analógicas es una operación común en sistemas embebidos cuando necesitamos adaptar un valor leído de un ADC (Convertidor Analógico-Digital) a un rango más útil para nuestra aplicación.
+También el escalamiento de datos es utilizada para la conversión de rangos, permite escalar un valor de un rango de entrada a un rango de salida diferente
+Ejemplo: Convertir un valor ADC (0-1023) a un valor PWM (0-255)
